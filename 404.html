@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Курс переехал · The course has moved</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://calceteiro.github.io/Portuguese/">
+<script>
+/* Курс переехал на calceteiro.github.io/Portuguese/. Прогресс лежит в
+   localStorage этого домена, поэтому ключи pt* уезжают вместе с переходом
+   во фрагменте #ptm=... (на сервер фрагмент не отправляется). Путь, ?lang=en
+   и #тема сохраняются. */
+(function(){
+  var target = "https://calceteiro.github.io" + location.pathname + location.search;
+  var hash = location.hash || "";
+  try{
+    var k = {}, n = 0;
+    for(var i = 0; i < localStorage.length; i++){
+      var key = localStorage.key(i);
+      if(/^pt[A-Z]/.test(key)){ k[key] = localStorage.getItem(key); n++; }
+    }
+    if(n){ hash = "#ptm=" + encodeURIComponent(JSON.stringify({ k: k, h: location.hash || "" })); }
+  }catch(e){}
+  location.replace(target + hash);
+})();
+</script>
+</head>
+<body style="font-family:system-ui,sans-serif;max-width:32rem;margin:3rem auto;padding:0 1rem;line-height:1.5">
+<p>Курс переехал: <a href="https://calceteiro.github.io/Portuguese/">calceteiro.github.io/Portuguese</a></p>
+<p>The course has moved: <a href="https://calceteiro.github.io/Portuguese/?lang=en">calceteiro.github.io/Portuguese</a></p>
+</body>
+</html>
